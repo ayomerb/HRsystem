@@ -1,6 +1,14 @@
+using HRSystem.Infrastructure;
 using HRSystem.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration
+    .GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Database connection string is not configured.");
+
+builder.Services.AddInfrastructure(connectionString);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
